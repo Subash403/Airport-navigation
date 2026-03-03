@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 28% 7%;
+    --foreground: 210 40% 94%;
+
+    --card: 222 25% 11%;
+    --card-foreground: 210 40% 94%;
+
+    --popover: 222 25% 11%;
+    --popover-foreground: 210 40% 94%;
+
+    --primary: 200 85% 55%;
+    --primary-foreground: 222 25% 6%;
+
+    --secondary: 222 20% 16%;
+    --secondary-foreground: 210 40% 94%;
+
+    --muted: 222 15% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 200 60% 25%;
+    --accent-foreground: 210 40% 94%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 15% 18%;
+    --input: 222 15% 18%;
+    --ring: 200 85% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 222 28% 5%;
+    --sidebar-foreground: 210 30% 85%;
+    --sidebar-primary: 200 85% 55%;
+    --sidebar-primary-foreground: 222 25% 6%;
+    --sidebar-accent: 222 20% 12%;
+    --sidebar-accent-foreground: 210 30% 85%;
+    --sidebar-border: 222 15% 14%;
+    --sidebar-ring: 200 85% 55%;
+
+    --airport-glow: 200 85% 55%;
+    --airport-domestic: 150 65% 45%;
+    --airport-international: 270 65% 60%;
+    --airport-path: 0 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: hsla(222, 28%, 11%, 0.6);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid hsla(200, 40%, 40%, 0.12);
+  }
+
+  .glass-strong {
+    background: hsla(222, 28%, 8%, 0.88);
+    backdrop-filter: blur(32px) saturate(1.6);
+    -webkit-backdrop-filter: blur(32px) saturate(1.6);
+    border: 1px solid hsla(200, 40%, 40%, 0.15);
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, hsla(222, 28%, 14%, 0.7), hsla(222, 28%, 10%, 0.5));
+    backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    border: 1px solid hsla(200, 40%, 50%, 0.1);
+    box-shadow: 0 8px 32px hsla(222, 28%, 3%, 0.4), inset 0 1px 0 hsla(200, 40%, 60%, 0.06);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px hsla(200, 85%, 55%, 0.15), 0 0 60px hsla(200, 85%, 55%, 0.08), 0 0 100px hsla(200, 85%, 55%, 0.04);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px hsla(200, 85%, 55%, 0.4), 0 0 40px hsla(200, 85%, 55%, 0.15);
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(200, 85%, 55%), hsl(200, 85%, 70%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-domestic {
+    background: linear-gradient(135deg, hsl(150, 65%, 45%), hsl(150, 65%, 60%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-international {
+    background: linear-gradient(135deg, hsl(270, 65%, 60%), hsl(270, 65%, 75%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsla(200, 85%, 55%, 0.04) 50%,
+      transparent 100%
+    );
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsla(200, 40%, 40%, 0.2) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsla(200, 40%, 40%, 0.2);
+    border-radius: 2px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsla(200, 40%, 40%, 0.35);
+  }
+}
+
+/* ── Keyframes ── */
+
+@keyframes draw-path {
+  from { stroke-dashoffset: var(--path-length, 1500); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 4px hsla(200, 85%, 55%, 0.4));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 16px hsla(200, 85%, 55%, 0.9));
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    r: 5;
+    opacity: 0.8;
+    stroke-width: 2;
+  }
+  100% {
+    r: 20;
+    opacity: 0;
+    stroke-width: 0.5;
+  }
+}
+
+@keyframes radar-sweep {
+  0% { opacity: 0; transform: scale(0.3); }
+  50% { opacity: 0.3; }
+  100% { opacity: 0; transform: scale(2.5); }
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes path-flow {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.animate-draw-path {
+  animation: draw-path 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.animate-radar {
+  animation: radar-sweep 2s ease-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-path-flow {
+  animation: path-flow 0.8s linear infinite;
+}
